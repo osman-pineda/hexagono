@@ -20,7 +20,6 @@ import { UserRoute } from "./core/user/infrastructure/adapters/input/routes/user
 import { AuthRoute } from "./core/auth/infrastructure/adapters/input/routes/auth.route";
 import { envConfig } from "./common/infrastructure/config/env.config";
 
-
 const httpErrorHandler = new HttpErrorHandler();
 
 const inMemoryUserRepository = new InMemoryUserRepository()
@@ -29,7 +28,6 @@ const mongoUserRepository = new MongoUserRepository()
 const bcryptPasswordHasherAdapter = new BcryptPasswordHasherAdapter(envConfig.saltRound);
 const jwtGenerateAdapter = new JwtGenerateAdapter(envConfig.jwtSecret);
 
-//* Use Case (User)
 const createUserUseCase = new CreateUserUseCase(mongoUserRepository, bcryptPasswordHasherAdapter);
 const updateUserUseCase = new UpdateUserUseCase(mongoUserRepository);
 const deleteUserUseCase = new DeleteUserUseCase(mongoUserRepository);
@@ -37,12 +35,9 @@ const findOneUserByIdUseCase = new FinOneUserByIdUseCase(mongoUserRepository);
 const findOneUserByEmailUseCase = new FindOneUserByEmailUseCase(mongoUserRepository);
 const findAllUsersUseCase = new FindAllUsersUseCase(mongoUserRepository);
 
-//* Use Case (Auth)
 const signInUseCase = new SignInUseCase(mongoUserRepository, bcryptPasswordHasherAdapter, jwtGenerateAdapter)
 const signUpUseCase = new SignUpUseCase(mongoUserRepository, bcryptPasswordHasherAdapter)
 
-
-//* Controllers (User)
 const userController = new UserController(
     createUserUseCase,
     updateUserUseCase,
@@ -52,17 +47,14 @@ const userController = new UserController(
     findAllUsersUseCase,
     httpErrorHandler
 )
-//* Controllers (Auth)
 const authController = new AuthController(
     signInUseCase,
     signUpUseCase,
     httpErrorHandler
 )
 
-//* Routes (User)
 const userRoute = new UserRoute(userController);
 
-//* Routes (Auth)
 const authRoute = new AuthRoute(authController);
 
 const factory = new FactoryRoute(userRoute, authRoute);
@@ -72,9 +64,5 @@ export const mongoConfig = new MongoConfig({
     dbName: envConfig.mongoDbName
 });
 
-
 export const server = new AppServer({ port: envConfig.port, router: factory.router });
-
-
-
 

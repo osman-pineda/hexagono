@@ -17,14 +17,11 @@ export class AppServer {
     }
 
     async start() {
-        //* Middlewares
         this.app.use(express.json());
         this.app.use(express.urlencoded({extended: true}));
 
-        //* Routes
         this.app.use("/", this.router);
 
-        //* Listen
         this.app.listen(this.port, () => {
             console.log(`Server running on port ${this.port}`)
         })

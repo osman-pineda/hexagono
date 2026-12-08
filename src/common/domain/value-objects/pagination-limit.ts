@@ -11,7 +11,7 @@ export class PaginationLimit {
     }
 
     private validate(){
-        if( Number.isNaN(+this.value) ) throw ManagerError.badRequest("El page debe ser un numero");
-        if( this.value < 1 ) throw ManagerError.badRequest("El page minimo debe ser 1");
+        if( Number.isNaN(+this.value) ) throw ManagerError.badRequest("El limit debe ser un numero");
+        if( this.value < 1 ) throw ManagerError.badRequest("El limit minimo debe ser 1");
     }
 }

@@ -29,7 +29,6 @@ export class UserController {
             return;
         }
 
-        //* Use Case
         this.createUserUseCase.execute(createUserRequest!)
             .then((user) => res.status(201).json(user))
             .catch((err) => this.httpErrorHandler.error(err, res));
@@ -42,7 +41,6 @@ export class UserController {
             return;
         }
 
-        //* Use Case
         this.updateUserUseCase.execute(createUserRequest!)
             .then((user) => res.status(200).json(user))
             .catch((err) => this.httpErrorHandler.error(err, res));
@@ -50,7 +48,6 @@ export class UserController {
 
     delete = (req: Request, res: Response) => {
 
-        //* Use Case
         this.deleteUserUseCase.execute(req.params.id as string)
             .then((user) => res.status(200).json(user))
             .catch((err) => this.httpErrorHandler.error(err, res));
@@ -58,7 +55,6 @@ export class UserController {
 
     findOneById = (req: Request, res: Response) => {
 
-        //* Use Case
         this.findOneUserByIdUseCase.execute(req.params.id as string)
             .then((user) => res.status(200).json(user))
             .catch((err) => this.httpErrorHandler.error(err, res));
@@ -66,7 +62,6 @@ export class UserController {
 
     findOneByEmail = (req: Request, res: Response) => {
 
-        //* Use Case
         this.findOneUserByEmailUseCase.execute(req.params.email as string)
             .then((user) => res.status(200).json(user))
             .catch((err) => this.httpErrorHandler.error(err, res));
@@ -80,14 +75,9 @@ export class UserController {
             return;
         }
 
-        //* Use Case
         this.findAllUsersUseCase.execute(paginationRequest!)
             .then((user) => res.status(200).json(user))
             .catch((err) => this.httpErrorHandler.error(err, res));
     }
 }
-
-
-
-
 

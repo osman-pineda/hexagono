@@ -20,7 +20,6 @@ export class AuthController {
             return;
         }
 
-        //* Use Case
         this.signInUseCase.execute(signInRequest!)
             .then((user) => res.status(200).json(user))
             .catch((err) => this.httpErrorHandler.error(err, res));
@@ -33,14 +32,9 @@ export class AuthController {
             return;
         }
 
-        //* Use Case
         this.signUpUseCase.execute(signUpRequest!)
             .then((user) => res.status(200).json(user))
             .catch((err) => this.httpErrorHandler.error(err, res));
     }
 }
-
-
-
-
 

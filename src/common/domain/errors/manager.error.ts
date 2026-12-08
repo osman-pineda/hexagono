@@ -11,7 +11,6 @@ export class ManagerError extends Error {
         Object.setPrototypeOf(this, new.target.prototype);
     }
 
-    //! 100
     static continue(message: string) {
         return new ManagerError(message, 100, 'CONTINUE');
     }
@@ -28,7 +27,6 @@ export class ManagerError extends Error {
         return new ManagerError(message, 103, 'EARLYHINTS');
     }
 
-    //! 200
     static ok(message: string) {
         return new ManagerError(message, 200, 'OK');
     }
@@ -57,7 +55,6 @@ export class ManagerError extends Error {
         return new ManagerError(message, 206, 'PARTIAL_CONTENT');
     }
 
-    //! 300
     static ambiguous(message: string) {
         return new ManagerError(message, 300, 'AMBIGUOUS');
     }
@@ -86,7 +83,6 @@ export class ManagerError extends Error {
         return new ManagerError(message, 308, 'PERMANENT_REDIRECT');
     }
 
-    //! 400
     static badRequest(message: string) {
         return new ManagerError(message, 400, 'BAD_REQUEST');
     }
@@ -183,7 +179,6 @@ export class ManagerError extends Error {
         return new ManagerError(message, 429, 'TOO_MANY_REQUESTS');
     }
 
-    //! 500
     static internalServerError(message: string = 'Internal Server Error') {
         return new ManagerError(message, 500, 'INTERNAL_SERVER_ERROR');
     }

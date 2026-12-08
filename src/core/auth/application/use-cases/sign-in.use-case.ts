@@ -10,7 +10,6 @@ interface UseCase {
     execute( signInRequest: SignInRequest ): Promise<AuthUser>
 }
 
-
 export class SignInUseCase implements UseCase {
     constructor(
         private readonly userRepositoryPort: UserRepositoryPort,
@@ -23,8 +22,6 @@ export class SignInUseCase implements UseCase {
 
         const user = await this.userRepositoryPort.findOneByEmail( new UserEmail(email) );
         if(user == null) throw ManagerError.badRequest("Credenciales no validas");
-
-        //* Validar contraseña
 
         const isMatch = await this.passwordHasherPort.compare(password,  user.password.value);
 

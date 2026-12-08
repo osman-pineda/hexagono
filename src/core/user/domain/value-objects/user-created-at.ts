@@ -11,8 +11,6 @@ export class UserCreatedAt {
     }
 
     private validate( value: number | string | Date | undefined | null ){
-        // if( !this.value ) throw ManagerError.badRequest("Fecha de creacion es requerida");
-        // if( !(this.value instanceof Date) ) throw ManagerError.badRequest("Date Es una fecha inválida");
         if( value == null || value == undefined || value == "" ){
             throw ManagerError.badRequest("Fecha de creacion es requerida");
         }

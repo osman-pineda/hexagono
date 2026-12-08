@@ -6,12 +6,9 @@ import { AppServer } from "./server";
     bootstrap();
 })()
 
-
 async function bootstrap() {
-    //* Start mongoConfig
     await mongoConfig.connect();
 
-    //* Start server
     server.start();
 
 }
