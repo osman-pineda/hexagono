@@ -3,11 +3,8 @@ import { UpdateUserCommand } from "../../commands/update-user.command";
 import { UserId } from "../../value-objects/user-id";
 import { User } from '../../value-objects/user';
 import { UserEmail } from "../../value-objects/user-email";
-import { PaginationDto } from '../../../../common/application/dtos/requests/pagination.request';
-import { PaginationCommand } from "../../../../common/domain/commands/pagination.command";
-
-
-
+import { PaginationCommand } from "../../../../../common/domain/commands/pagination.command";
+import { RoleId } from "../../../../role/domain/value-objects/role-id";
 
 export abstract class UserRepositoryPort {
 
@@ -18,6 +15,7 @@ export abstract class UserRepositoryPort {
     abstract findOneByEmail( userEmail: UserEmail ): Promise<User | null>;
     abstract findAll( paginationCommand: PaginationCommand ): Promise<User[] | null>;
 
+    abstract assignRoles( userId: UserId, roleIds: RoleId[] ): Promise<User | null>;
+    abstract removeRole( userId: UserId, roleId: RoleId ): Promise<User | null>;
+
 }
-
-

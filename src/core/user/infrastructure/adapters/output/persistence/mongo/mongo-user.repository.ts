@@ -1,4 +1,6 @@
+import { isValidObjectId } from "mongoose";
 import { PaginationCommand } from "../../../../../../../common/domain/commands/pagination.command";
+import { RoleId } from "../../../../../../role/domain/value-objects/role-id";
 import { CreateUserCommand } from "../../../../../domain/commands/create-user.command";
 import { UpdateUserCommand } from "../../../../../domain/commands/update-user.command";
 import { UserRepositoryPort } from "../../../../../domain/ports/output/user-repository.port";
@@ -11,13 +13,14 @@ import { UserMapper } from "./user.mapper";
 export class MongoUserRepository implements UserRepositoryPort {
     
     async save(createUserCommand: CreateUserCommand): Promise<void> {
-        const { email, password, username } = createUserCommand;
+        const { email, password, username, roles } = createUserCommand;
 
         try {
             const user = await UserModel.create({ 
                 username: username.value,
                 email: email.value,
                 password: password.value,
+                roles: roles.map((role) => role.value),
             });
     
             await user.save();
@@ -26,13 +29,24 @@ export class MongoUserRepository implements UserRepositoryPort {
         }
     }
     async update(updateUserCommand: UpdateUserCommand): Promise<void> {
-        throw new Error("Method not implemented.");
+        const { id, username, email, password } = updateUserCommand;
+        if( !isValidObjectId(id.value) ) return;
+
+        await UserModel.findByIdAndUpdate(id.value, {
+            username: username.value,
+            email: email.value,
+            password: password.value,
+        });
     }
     async delete(userId: UserId): Promise<void> {
-        throw new Error("Method not implemented.");
+        if( !isValidObjectId(userId.value) ) return;
+
+        await UserModel.findByIdAndDelete(userId.value);
     }
     async findOneById(userId: UserId): Promise<User | null> {
         try {
+            if( !isValidObjectId(userId.value) ) return null;
+
             const user = await UserModel.findById(userId.value);
             
             if( !user )return null;
@@ -54,8 +68,39 @@ export class MongoUserRepository implements UserRepositoryPort {
         }
     }
     async findAll(paginationCommand: PaginationCommand): Promise<User[] | null> {
-        const users = await UserModel.find();
+        const { page, limit } = paginationCommand;
+
+        const users = await UserModel.find()
+            .skip( (page.value - 1) * limit.value )
+            .limit( limit.value );
 
         return  users.map((user)=>UserMapper.toDomain(user));
+    }
+
+    async assignRoles(userId: UserId, roleIds: RoleId[]): Promise<User | null> {
+        if( !isValidObjectId(userId.value) ) return null;
+
+        const user = await UserModel.findByIdAndUpdate(
+            userId.value,
+            { $addToSet: { roles: { $each: roleIds.map((role) => role.value) } } },
+            { returnDocument: "after" },
+        );
+
+        if( !user ) return null;
+
+        return UserMapper.toDomain(user);
+    }
+    async removeRole(userId: UserId, roleId: RoleId): Promise<User | null> {
+        if( !isValidObjectId(userId.value) ) return null;
+
+        const user = await UserModel.findByIdAndUpdate(
+            userId.value,
+            { $pull: { roles: roleId.value } },
+            { returnDocument: "after" },
+        );
+
+        if( !user ) return null;
+
+        return UserMapper.toDomain(user);
     }
 }

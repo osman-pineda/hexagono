@@ -1,3 +1,4 @@
+import { RoleId } from "../../../role/domain/value-objects/role-id";
 import { UserCreatedAt } from "./user-created-at";
 import { UserEmail } from "./user-email";
 import { UserId } from "./user-id";
@@ -11,6 +12,7 @@ export class User {
     public email: UserEmail;
     public password: UserPassword;
     public createdAt: UserCreatedAt;
+    public roles: RoleId[];
 
     constructor(
         id: UserId,
@@ -18,12 +20,14 @@ export class User {
         email: UserEmail,
         password: UserPassword,
         createdAt: UserCreatedAt,
+        roles: RoleId[] = [],
     ) {
         this.id = id;
         this.username = username;
         this.email = email;
         this.password = password;
         this.createdAt = createdAt;
+        this.roles = roles;
     }
 
     public mapToPrimitive() {
@@ -33,6 +37,7 @@ export class User {
             email: this.email.value,
             password: this.password.value,
             createdAt: this.createdAt.value,
+            roles: this.roles.map((role) => role.value),
         }
     }
 

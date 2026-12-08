@@ -27,10 +27,10 @@ export class SignInUseCase implements UseCase {
 
         if( !isMatch ) throw ManagerError.badRequest("Credenciales no validas");
 
-        const token = await this.jwtGeneratePort.sign({ email: user.email.value });
-        if(token === null) throw ManagerError.internalServerError("Error Inesperado, revise los logs");
-
         const { password: passwordHash, ...data } = user.mapToPrimitive();
+
+        const token = await this.jwtGeneratePort.sign({ id: data.id, email: data.email, roles: data.roles });
+        if(token === null) throw ManagerError.internalServerError("Error Inesperado, revise los logs");
 
         return {
             user: data,

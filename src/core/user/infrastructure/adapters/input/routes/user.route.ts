@@ -11,10 +11,14 @@ export class UserRoute {
 
         router.post("/", this.userController.create);
         router.put("/", this.userController.update);
-        router.delete("/:id", this.userController.delete);
-        router.get("/:id", this.userController.findOneById);
-        router.get("/:email", this.userController.findOneByEmail);
         router.get("/", this.userController.findAllUsers);
+        router.get("/email/:email", this.userController.findOneByEmail);
+        router.get("/:id", this.userController.findOneById);
+        router.delete("/:id", this.userController.delete);
+
+        router.get("/:id/permissions", this.userController.findPermissions);
+        router.post("/:id/roles", this.userController.assignRoles);
+        router.delete("/:id/roles/:roleId", this.userController.removeRole);
 
         return router;
     }

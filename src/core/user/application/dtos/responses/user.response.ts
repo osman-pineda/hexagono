@@ -4,5 +4,6 @@ export class UserResponse{
         public username: string,
         public email: string,
         public createdAt: Date,
+        public roles: string[],
     ){}
 }

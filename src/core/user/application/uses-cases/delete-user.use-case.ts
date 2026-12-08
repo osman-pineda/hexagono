@@ -1,3 +1,4 @@
+import { ManagerError } from "../../../../common/domain/errors/manager.error";
 import { UserRepositoryPort } from "../../domain/ports/output/user-repository.port";
 import { UserId } from "../../domain/value-objects/user-id";
 
@@ -13,6 +14,12 @@ export class DeleteUserUseCase implements UseCase {
     ){}
 
     async execute(userId: string): Promise<void> {
-        return this.userRepositoryPort.delete( new UserId(userId) )
+        const id = new UserId(userId);
+
+        const user = await this.userRepositoryPort.findOneById(id);
+        if( !user ) throw ManagerError.notFound("Usuario no existe");
+
+        return this.userRepositoryPort.delete(id)
     }
 }
+
