@@ -13,8 +13,6 @@ Proyecto base clonado de [ing-reyes/hexagono](https://github.com/ing-reyes/hexag
 
 ---
 
----
-
 ## 🧱 Arquitectura Hexagonal
 
 Cada módulo dentro de `src/core/<modulo>` respeta las 3 capas:
